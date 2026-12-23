@@ -1,4 +1,5 @@
 ## 1. Introduction
+
 Codes to create a TRIM.DAT input file for a Gaussian ion beam incident on a target and to analyse the TRIM outputs for energy straggling and scattering angles of the beam ions that escape the target. 
 
 ## 2. Set-up
@@ -17,12 +18,21 @@ CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 ## 3. Usage
 `RunTRIMAnalysis.sh` is the main processing script. This is the only script that needs to be adapted to match the conditions of the analysis. It can either be run with `bash RunTRIMAnalysis.sh` or if it is made executable with `chmod 775 RunTRIMAnalysis.sh`, then it can simply be ran with `./RunTRIMAnalysis.sh`. The shell script should be run in two passes. In the first pass the script will create the `TRIM.DAT` file that is to be used as an input for the TRIM simulation to define the initial conditions. You should then independently run your TRIM simulation ensuring that both the `TRANSMIT.txt` and `EXYZ.txt` files are created upon completion (notes on how to do this are shown ####here###). Once TRIM is finished, `RunTRIMAnalysis.sh` can be ran again. In this pass the script will run the Python codes to analyse the simulation data and generate the corresponding plots.
 
+### User inputs
 The user inputs and directories in `RunTRIMAnalysis.sh` that should be modified are:
   - `SRIM_DIR` = This is the path directory to the folder that contains the SRIM installation (specifically, this must be the folder that contains the `SRIM.exe` and `TRIM.exe` executables),
-  - `beamLabel` = This is the chemical symbol of the beam ion, $\mathrm{^AX}$, to be used in the Python plot titles,
+  - `beamLabel` = This is the chemical symbol of the beam ion, $\mathrm{^A X}$, to be used in the Python plot titles,
   - `targetLabel` = This is the string that defines the target label in the Python plot titles, for e.g.: "1 $\mu$m Si$,
   - `numIonsTRIM` = The number of incident ions in the TRIM simulation,
   - `beamZ` = The atomic number of the beam ion species. This parameter can be used in`TRIM.DAT` to handle multiple elements; however, the code currently does not have overall functionality for this,
   - `beamE` = The mean beam energy of the incident beam in $\mathrm{eV}$,
   - `beamEResFWHM` = Assuming beam energy is a Gaussian distribution this is the FWHM resolution as a percentage of the mean beam energy,
   - `beamSpotDiameter` = Also assuming the beam position is a Gaussian distribution this is the beam spot diameter in $\mathrm{mm}$.
+
+### Beam energy straggling
+`EnergyStraggling.py` evaluates the energy straggling of the beam ions through the target material and produces plots to display the energy loss and energy resolution as functions of longitudinal position in the target. The code creates a depth grid across the full length of the target and maps the ion energies to this. The ion energies are interpolated so that the grid is properly filled, it is therefore critical to have high resolution in the energy step size in the TRIM simulation to avoid inaccurate interpolation. The plots created are:
+  - `EVDepth` = A 2D heat-map of the ion energy as a function of the longitudinal position,
+  - `ResidEVDepth` = A 2D heat-map of the residual ion energy after the mean energy is taken away as a function of depth in the target. This shows energy straggling more clearly for thick targets,
+  - `BeamEnergyResolution` = Probability density functions of the FWHM beam energy resolution at the start and end of the target and eight evenly spaced positions inside the target. These are taken from the residual energy distributions,
+  - `MeanEvDepth` = The mean ion energy as a function of depth in the target, fitted with a 4th degree polynomial and error bars from the standard deviation of the energies at the given depth,
+  - `FWHMvDepth` = The FWHM of the ion energy as a function of depth in the target, fit with a 4th degree polynomial and error bars calculated using $\delta \mathrm{FWHM} = \frac{\mathrm{FWHM}}{\sqrt{2(N-1}}.
