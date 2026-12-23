@@ -1,0 +1,5 @@
+Outputs/
+TRIMDAT/TRIM.DAT
+__pycache__/
+*.pyc
+.git/
