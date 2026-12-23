@@ -40,6 +40,8 @@ The user inputs and directories in `RunTRIMAnalysis.sh` that should be modified 
   - `MeanEvDepth` = The mean ion energy as a function of depth in the target, fitted with a 4th degree polynomial and error bars from the standard deviation of the energies at the given depth,
   - `FWHMvDepth` = The FWHM of the ion energy as a function of depth in the target, fit with a 4th degree polynomial and error bars calculated using $\delta$FWHM = \frac{\mathrm{FWHM}}{\sqrt{2(N-1)}.
 
+The script also outputs `EVDepth_data.npz`. This file contains the raw energy-depth data needed to draw the 2D energy loss heatmap. The `OpenEvDepthNPZFile.py` script plots this 2D heatmap in an interactive `matplotlib` viewer that can dynamically stretch the axes. This is useful to properly examine the energy loss curve for ions traversing thick targets, as if the energy loss occurs over orders of magnitude, then the detail of the energy straggling is lost.
+
 ### Beam Scattering
 `BeamScattering.py` evaluates the scattering angles of the beam ions when they leave the target. TRIM outputs the Cartesian coordinates of the ions in the form of directional cosines, CosX is the longitudinal position, CosY is the transverse position above the beam axis and CosZ is the transverse position to the left/right of the beam axis. The polar/space angle is the hypotenuse of the X and Y scattering angles. The Python plots use the traditional coordinate system whereby Z is the beam axis, positive X is to the right of the beam axis and Y is the same as in TRIM. This is to ensure that these plots are consistent with any other plots/diagrams if they are used in a wider nuclear physics analysis.
 
