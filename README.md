@@ -1,6 +1,5 @@
 ## 1. Introduction
-
-Codes to create a TRIM.DAT input file for a Gaussian ion beam incident on a target and to analyse the TRIM outputs for energy straggling and scattering angles of the beam ions that escape the target. 
+This repository is a tool for analysing the energy straggling and ion scattering of a Gaussian beam incident on a target. The transport of the beam ions through a target is performed by TRIM, which is one of the packages in the SRIM collection. Transport of Ions in Matter (TRIM) models atom/ion interactions in solids through a Monte Carlo implementation of the binary collision approximation. The repository has codes to create a TRIM input file, `TRIM.DAT`, which is used to define the initial conditions (species, energy, position) of the ions that are to be transported through the target. The code assumes that the beam has a Gaussian profile in terms of its energy and position, the parameters of the beam profile can be set by the user. Once the user has separately ran the TRIM simulation, the codes in the repository analyse the outputs and produce plots that detail the energy profile of the beam through the target and the scattering angles at which the ions leave the target with.
 
 ## 2. Set-up
 The repository runs the code from a Docker image so that the user does not need to create an individual Python/Conda environment. On an Ubuntu/Debian system, Docker Engine can be installed with `sudo` permissions using the following commands:
@@ -39,7 +38,7 @@ The user inputs and directories in `RunTRIMAnalysis.sh` that should be modified 
   - `ResidEVDepth` = A 2D heat-map of the residual ion energy after the mean energy is taken away as a function of depth in the target. This shows energy straggling more clearly for thick targets,
   - `BeamEnergyResolution` = Probability density functions of the FWHM beam energy resolution at the start and end of the target and eight evenly spaced positions inside the target. These are taken from the residual energy distributions,
   - `MeanEvDepth` = The mean ion energy as a function of depth in the target, fitted with a 4th degree polynomial and error bars from the standard deviation of the energies at the given depth,
-  - `FWHMvDepth` = The FWHM of the ion energy as a function of depth in the target, fit with a 4th degree polynomial and error bars calculated using $\delta$FWHM = \frac{F}{\sqrt{2(N-1)}.
+  - `FWHMvDepth` = The FWHM of the ion energy as a function of depth in the target, fit with a 4th degree polynomial and error bars calculated using $\delta$FWHM = \frac{\mathrm{FWHM}}{\sqrt{2(N-1)}.
 
 ### Beam Scattering
 `BeamScattering.py` evaluates the scattering angles of the beam ions when they leave the target. TRIM outputs the Cartesian coordinates of the ions in the form of directional cosines, CosX is the longitudinal position, CosY is the transverse position above the beam axis and CosZ is the transverse position to the left/right of the beam axis. The polar/space angle is the hypotenuse of the X and Y scattering angles. The Python plots use the traditional coordinate system whereby Z is the beam axis, positive X is to the right of the beam axis and Y is the same as in TRIM. This is to ensure that these plots are consistent with any other plots/diagrams if they are used in a wider nuclear physics analysis.
