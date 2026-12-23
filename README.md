@@ -35,4 +35,4 @@ The user inputs and directories in `RunTRIMAnalysis.sh` that should be modified 
   - `ResidEVDepth` = A 2D heat-map of the residual ion energy after the mean energy is taken away as a function of depth in the target. This shows energy straggling more clearly for thick targets,
   - `BeamEnergyResolution` = Probability density functions of the FWHM beam energy resolution at the start and end of the target and eight evenly spaced positions inside the target. These are taken from the residual energy distributions,
   - `MeanEvDepth` = The mean ion energy as a function of depth in the target, fitted with a 4th degree polynomial and error bars from the standard deviation of the energies at the given depth,
-  - `FWHMvDepth` = The FWHM of the ion energy as a function of depth in the target, fit with a 4th degree polynomial and error bars calculated using `$\delta \mathrm{FWHM} = \frac{\mathrm{FWHM}}{\sqrt{2(N-1)}`.
+  - `FWHMvDepth` = The FWHM of the ion energy as a function of depth in the target, fit with a 4th degree polynomial and error bars calculated using $\delta \mathrm{FWHM} = \frac{\mathrm{FWHM}}{\sqrt{2(N-1)}.
