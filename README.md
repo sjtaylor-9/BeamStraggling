@@ -8,7 +8,8 @@ sudo apt update
 sudo apt install -y docker.io
 sudo systemctl enable --now docker
 sudo usermod -aG docker "$USER"
-
-To activate the Docker group membership, either log out and back in so it applies across all terminals, or run ```newgrp docker for the current terminal session. If Docker has been installed and configured correctly, docker ps should print an empty table with headers:
+```
+To activate the Docker group membership, either log out and back in so it applies across all terminals, or run `newgrp docker` for the current terminal session. If Docker has been installed and configured correctly, docker ps should print an empty table with headers:
 ```bash
 CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+```
