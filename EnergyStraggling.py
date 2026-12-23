@@ -59,6 +59,7 @@ def energyvDepth(ionEnergy, targetDepth, df, labelBeam, labelTarget):
     autoscale_fonts(fig)
     plt.tight_layout()
     plt.savefig("Outputs/EVDepth.pdf")      # Saves the static pdf file across full energy and depth scale
+    plt.savefig("Outputs/EVDepth.png")      # Saves the static png file across full energy and depth scale
     plt.close(fig)
 
     # Saves the raw interpolated energies and depths to a .npz file
@@ -100,6 +101,7 @@ def residualEvDepth(ionEnergy, targetDepth, labelBeam, labelTarget, num_slices=1
     autoscale_fonts(fig)
     plt.tight_layout()
     plt.savefig("Outputs/ResidEVDepth.pdf")
+    plt.savefig("Outputs/ResidEVDepth.png")
     plt.close(fig)
 
     energyRes_atDepthSlices(ionEnergy, targetDepth, residE, meanE, labelBeam, num_slices=num_slices)
@@ -162,6 +164,7 @@ def energyRes_atDepthSlices(beamEnergy, distanceInTarget, residualE, meanEnergy,
     plt.tight_layout()
     
     plt.savefig("Outputs/BeamEnergyResolution.pdf")
+    plt.savefig("Outputs/BeamEnergyResolution.png")    
     plt.close(fig2)
     
     return
@@ -245,6 +248,7 @@ def energyAndFWHM_rawFit(dataframe, labelBeam, labelTarget, bin_width_um=1.0):
     autoscale_fonts(fig1)
     plt.tight_layout()
     plt.savefig("Outputs/MeanEvDepth.pdf")
+    plt.savefig("Outputs/MeanEvDepth.png")    
     plt.close(fig1)
 
     # --- 2. FWHM vs. Depth (polynomial fit) ---
@@ -291,6 +295,7 @@ def energyAndFWHM_rawFit(dataframe, labelBeam, labelTarget, bin_width_um=1.0):
     autoscale_fonts(fig2)
     plt.tight_layout()
     plt.savefig("Outputs/FWHMvDepth.pdf")
+    plt.savefig("Outputs/FWHMvDepth.png")
     plt.close(fig2)
 
     return

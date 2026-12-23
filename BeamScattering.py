@@ -156,7 +156,7 @@ def getProjectedFitFWHMerr(optimalParams, covarianceParams, nSamples=2000, seed=
     
     return getFWHMTotalProjectedFit(optimalParams), np.std(values, ddof=1)
 
-def plotProjectedFit(thetaArr, popt, perr, pcov, labelBean, labelTarget, bins=400, savename="Outputs/ProjectedAngleFit.pdf"):
+def plotProjectedFit(thetaArr, popt, perr, pcov, labelBean, labelTarget, bins=400):
     """Linear-scale histogram of the projected angles with the total fit, Gaussian core and Rutherford tail."""
     mu, sigma, a, w = popt
     muErr, sigmaErr = perr[0], perr[1]
@@ -195,10 +195,11 @@ def plotProjectedFit(thetaArr, popt, perr, pcov, labelBean, labelTarget, bins=40
     prettify(ax)
     autoscale_fonts(fig)
     plt.tight_layout()
-    plt.savefig(savename)
+    plt.savefig("Outputs/ProjectedAngleFit.pdf")
+    plt.savefig("Outputs/ProjectedAngleFit.png")    
     plt.close(fig)
 
-def plotPolarFit(thetaArr, popt, perr, labelBeam, labelTarget, bins=250, savename="Outputs/PolarAngleFit.pdf"):
+def plotPolarFit(thetaArr, popt, perr, labelBeam, labelTarget, bins=250):
 
     sigma, a, w = popt
     lim = np.abs(thetaArr).max()
@@ -243,7 +244,8 @@ def plotPolarFit(thetaArr, popt, perr, labelBeam, labelTarget, bins=250, savenam
     prettify(ax)
     autoscale_fonts(fig)
     plt.tight_layout()
-    plt.savefig(savename)
+    plt.savefig("Outputs/PolarAngleFit.pdf")
+    plt.savefig("Outputs/PolarAngleFit.png")    
     plt.close(fig)
 
 
