@@ -22,6 +22,9 @@ beamZ=18               # The atomic number of the beam ions
 beamE=370000000        # [eV] The beam energy in eV
 beamEResFWHM=0.24      # [%] For a Gaussian beam energy, the FWHM energy resolution as a % of mean energy
 beamSpotDiameter=1.0   # [mm] Diameter of the Gaussian beam spot in mm
+beamAngleX=45.0        # [deg] Angle of incidence of the beam in longitudinal direction (X). TRIM.DAT uses directional cosines for beam direction so (0,90,90) = normal incidence
+beamAngleY=45.0        # [deg] Angle of incidence of the beam in transverse Y direction
+beamAngleZ=90.0        # [deg] Angle of incidence of the beam in transverse Z direction
 # ======================================================= #
 
 
@@ -65,6 +68,9 @@ if [ ! -f "$BASE_DIR/TRIMDAT/TRIM.DAT" ]; then
                 --beamE "$beamE" \
                 --beamEResFWHM "$beamEResFWHM" \
                 --beamSpotDiameter "$beamSpotDiameter" \
+                --beamAngleX "$beamAngleX" \
+                --beamAngleY "$beamAngleY" \
+                --beamAngleZ "$beamAngleZ" \
                 --outputDir "/work/TRIMDAT" || exit 1
 
     echo "Now please run the TRIM simulation with the initial conditions specified by TRIM.DAT."
